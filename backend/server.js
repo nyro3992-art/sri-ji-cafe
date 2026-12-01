@@ -46,6 +46,21 @@ if (fs.existsSync(FRONTEND_DIR)) {
         express.static(FRONTEND_DIR)
     );
 
+    /* =====================================================
+       ROOT URL → FRONTEND HOMEPAGE
+    ===================================================== */
+
+    app.get("/", (req, res) => {
+
+        res.sendFile(
+            path.join(
+                FRONTEND_DIR,
+                "index.html"
+            )
+        );
+
+    });
+
     console.log(
         "Frontend folder found:",
         FRONTEND_DIR
@@ -237,16 +252,6 @@ function sendError(
 /* =========================================================
    PASSWORD HELPERS
 ========================================================= */
-
-/*
-    New users:
-    password is stored as a secure scrypt hash.
-
-    Old users:
-    If users.json already contains an old plain password,
-    login will still work and password will automatically
-    be converted to a hash after successful login.
-*/
 
 function hashPassword(password) {
 
@@ -858,10 +863,6 @@ app.get(
                     )
                 );
 
-            /*
-                Never send passwords to frontend/admin panel.
-            */
-
             const safeUsers =
                 users.map(
                     removePassword
@@ -1143,11 +1144,6 @@ app.post(
 
             }
 
-
-            /*
-                Automatically upgrade an old
-                plain-text password to a hash.
-            */
 
             if (
                 !String(
