@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sri Ji Cafe | Admin Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --orange: #ff5a1f;
+            --orange2: #ff7a3d;
+            --cream: #fff8f3;
+            --dark: #151515;
+            --dark2: #202020;
+            --text: #181818;
+            --muted: #777;
+            --border: #ececec;
+            --white: #ffffff;
+            --green: #16a34a;
+            --red: #dc2626;
+            --blue: #2563eb;
+            --yellow: #d97706;
+            --bg: #f7f7f8;
+            --shadow: 0 12px 35px rgba(0,0,0,.06);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Inter, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: var(--dark);
+            color: white;
+            padding: 22px 15px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 4px 10px 28px;
+        }
+
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--orange), #ff3510);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 8px 25px rgba(255,90,31,.25);
+        }
+
+        .brand h2 {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .brand p {
+            color: #8f8f8f;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .menu-label {
+            color: #777;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 8px 12px;
+            margin-bottom: 5px;
+        }
+
+        .side-btn {
+            width: 100%;
+            border: 0;
+            background: transparent;
+            color: #aaa;
+            padding: 13px 14px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+            margin-bottom: 5px;
+            transition: .2s;
+        }
+
+        .side-btn:hover,
+        .side-btn.active {
+            color: white;
+            background: rgba(255,90,31,.14);
+        }
+
+        .side-btn.active {
+            box-shadow: inset 3px 0 0 var(--orange);
+        }
+
+        .side-icon {
+            width: 22px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .admin-mini {
+            background: #202020;
+            border: 1px solid #2c2c2c;
+            border-radius: 15px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg,var(--orange),#ff3510);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        .admin-mini strong {
+            font-size: 12px;
+        }
+
+        .admin-mini small {
+            display: block;
+            color: #888;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .main {
+            margin-left: 250px;
+            padding: 28px 32px 60px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            font-size: 27px;
+            letter-spacing: -.7px;
+        }
+
+        .welcome p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 9px;
+        }
+
+        .icon-btn {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 12px;
+            transition: .2s;
+        }
+
+        .icon-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .logout-btn {
+            border: 0;
+            background: var(--dark);
+            color: white;
+            padding: 0 17px;
+            border-radius: 11px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* =========================
+           STATS
+        ========================= */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 19px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.025);
+            transition: .25s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-title {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--cream);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+        }
+
+        .stat-value {
+            font-size: 27px;
+            font-weight: 850;
+            margin-top: 13px;
+        }
+
+        .stat-note {
+            color: #999;
+            font-size: 10px;
+            margin-top: 5px;
+        }
+
+        /* =========================
+           SECTION
+        ========================= */
+
+        .section {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.025);
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .section-head h2 {
+            font-size: 18px;
+        }
+
+        .section-head p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .primary-btn {
+            border: 0;
+            color: white;
+            background: linear-gradient(135deg,var(--orange2),var(--orange));
+            padding: 11px 16px;
+            border-radius: 11px;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 7px 18px rgba(255,90,31,.2);
+            transition: .2s;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           TOOLBAR
+        ========================= */
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 240px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            height: 44px;
+            border: 1px solid #e3e3e3;
+            border-radius: 12px;
+            outline: none;
+            background: #fafafa;
+            padding: 0 78px 0 40px;
+            font-size: 12px;
+            transition: .2s;
+        }
+
+        .search-box input:focus {
+            background: white;
+            border-color: var(--orange);
+            box-shadow: 0 0 0 4px rgba(255,90,31,.08);
+        }
+
+        .search-symbol {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            pointer-events: none;
+        }
+
+        .clear-btn {
+            position: absolute;
+            right: 7px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 0;
+            background: #ededed;
+            color: #555;
+            border-radius: 8px;
+            padding: 6px 9px;
+            font-size: 10px;
+            font-weight: 800;
+            display: none;
+        }
+
+        .clear-btn.visible {
+            display: block;
+        }
+
+        .select-box {
+            height: 44px;
+            border: 1px solid #e3e3e3;
+            border-radius: 12px;
+            background: #fafafa;
+            padding: 0 12px;
+            outline: none;
+            font-size: 12px;
+            min-width: 145px;
+        }
+
+        /* =========================
+           FILTER CHIPS
+        ========================= */
+
+        .chips {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .chip {
+            border: 1px solid #e8e8e8;
+            background: white;
+            color: #777;
+            border-radius: 30px;
+            padding: 7px 12px;
+            font-size: 10px;
+            font-weight: 800;
+            transition: .2s;
+        }
+
+        .chip:hover,
+        .chip.active {
+            background: #fff0e9;
+            color: var(--orange);
+            border-color: #ffd1c0;
+        }
+
+        /* =========================
+           PRODUCT GRID
+        ========================= */
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 15px;
+        }
+
+        .product-card {
+            border: 1px solid #ededed;
+            border-radius: 16px;
+            overflow: hidden;
+            background: white;
+            transition: .25s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .product-image {
+            height: 150px;
+            background: #f2f2f2;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+        }
+
+        .availability {
+            position: absolute;
+            right: 9px;
+            top: 9px;
+            border-radius: 30px;
+            padding: 6px 9px;
+            font-size: 9px;
+            font-weight: 800;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,.1);
+        }
+
+        .available {
+            color: var(--green);
+        }
+
+        .unavailable {
+            color: var(--red);
+        }
+
+        .product-body {
+            padding: 14px;
+        }
+
+        .product-category {
+            font-size: 9px;
+            color: var(--orange);
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .product-name {
+            font-size: 14px;
+            font-weight: 850;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-desc {
+            font-size: 10px;
+            color: #999;
+            line-height: 1.5;
+            margin-top: 5px;
+            min-height: 30px;
+        }
+
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 12px;
+        }
+
+        .price {
+            font-size: 16px;
+            font-weight: 900;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .mini-btn {
+            border: 1px solid #e5e5e5;
+            background: white;
+            border-radius: 8px;
+            padding: 7px 8px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .mini-btn:hover {
+            background: #f6f6f6;
+        }
+
+        .mini-btn.danger:hover {
+            color: var(--red);
+            background: #fff5f5;
+            border-color: #fecaca;
+        }
+
+        /* =========================
+           ORDERS
+        ========================= */
+
+        .orders {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .order-card {
+            border: 1px solid #ededed;
+            border-radius: 14px;
+            padding: 15px;
+            display: grid;
+            grid-template-columns: 1.1fr 1.3fr 1fr 1fr 1fr auto;
+            align-items: center;
+            gap: 13px;
+            transition: .2s;
+        }
+
+        .order-card:hover {
+            background: #fffdfa;
+            border-color: #ddd;
+        }
+
+        .order-id {
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .order-customer {
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .order-small {
+            color: #999;
+            font-size: 9px;
+            margin-top: 3px;
+        }
+
+        .order-total {
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .status {
+            display: inline-flex;
+            width: fit-content;
+            border-radius: 30px;
+            padding: 6px 9px;
+            font-size: 9px;
+            font-weight: 850;
+        }
+
+        .status.pending {
+            color: #a16207;
+            background: #fef9c3;
+        }
+
+        .status.confirmed {
+            color: #1d4ed8;
+            background: #dbeafe;
+        }
+
+        .status.preparing {
+            color: #c2410c;
+            background: #ffedd5;
+        }
+
+        .status.delivered,
+        .status.completed {
+            color: #15803d;
+            background: #dcfce7;
+        }
+
+        .status.cancelled {
+            color: #b91c1c;
+            background: #fee2e2;
+        }
+
+        .order-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .view-btn {
+            border: 0;
+            background: var(--dark);
+            color: white;
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .status-select {
+            border: 1px solid #e5e5e5;
+            background: white;
+            border-radius: 8px;
+            padding: 7px;
+            font-size: 9px;
+            outline: none;
+        }
+
+        /* =========================
+           EMPTY
+        ========================= */
+
+        .empty {
+            padding: 50px 20px;
+            text-align: center;
+            color: #999;
+        }
+
+        .empty-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .empty strong {
+            display: block;
+            color: #555;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .empty span {
+            font-size: 10px;
+        }
+
+        /* =========================
+           MODAL
+        ========================= */
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.58);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 2000;
+        }
+
+        .overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            width: min(560px,100%);
+            max-height: 90vh;
+            overflow-y: auto;
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 25px 80px rgba(0,0,0,.2);
+        }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-head h3 {
+            font-size: 19px;
+        }
+
+        .close-btn {
+            width: 34px;
+            height: 34px;
+            border: 0;
+            border-radius: 10px;
+            background: #f1f1f1;
+            font-size: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 10px;
+            color: #555;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .form-control {
+            width: 100%;
+            border: 1px solid #e2e2e2;
+            border-radius: 10px;
+            padding: 11px 12px;
+            outline: none;
+            font-size: 12px;
+        }
+
+        .form-control:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 4px rgba(255,90,31,.08);
+        }
+
+        textarea.form-control {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .check-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .cancel-btn {
+            border: 1px solid #ddd;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* =========================
+           ORDER DETAILS
+        ========================= */
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .detail-box {
+            background: #fafafa;
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .detail-box span {
+            color: #999;
+            display: block;
+            font-size: 9px;
+            margin-bottom: 4px;
+        }
+
+        .detail-box strong {
+            font-size: 11px;
+        }
+
+        .items-list {
+            border-top: 1px solid #eee;
+            margin-top: 10px;
+            padding-top: 10px;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 9px 0;
+            border-bottom: 1px solid #f1f1f1;
+            font-size: 11px;
+        }
+
+        .grand-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 14px;
+            font-size: 15px;
+            font-weight: 900;
+        }
+
+        /* =========================
+           TOAST
+        ========================= */
+
+        .toast {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            background: #151515;
+            color: white;
+            padding: 13px 17px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 800;
+            opacity: 0;
+            transform: translateY(15px);
+            pointer-events: none;
+            transition: .25s;
+            z-index: 3000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media(max-width:1200px) {
+            .products-grid {
+                grid-template-columns: repeat(3,1fr);
+            }
+
+            .stats {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .order-card {
+                grid-template-columns: repeat(3,1fr);
+            }
+        }
+
+        @media(max-width:850px) {
+            .sidebar {
+                width: 70px;
+                padding: 18px 9px;
+            }
+
+            .brand {
+                justify-content: center;
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .brand > div:not(.brand-logo),
+            .menu-label,
+            .side-btn span:not(.side-icon),
+            .admin-mini > div:not(.admin-avatar) {
+                display: none;
+            }
+
+            .side-btn {
+                justify-content: center;
+            }
+
+            .admin-mini {
+                justify-content: center;
+            }
+
+            .main {
+                margin-left: 70px;
+                padding: 20px 15px;
+            }
+        }
+
+        @media(max-width:650px) {
+            .main {
+                padding: 16px 10px 40px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+
+            .welcome h1 {
+                font-size: 21px;
+            }
+
+            .logout-btn {
+                padding: 0 11px;
+            }
+
+            .stats {
+                gap: 8px;
+            }
+
+            .stat-card {
+                padding: 13px;
+            }
+
+            .stat-value {
+                font-size: 20px;
+            }
+
+            .section {
+                padding: 15px;
+                border-radius: 15px;
+            }
+
+            .section-head {
+                align-items: flex-start;
+            }
+
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .select-box {
+                width: 100%;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .order-card {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:450px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row,
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .top-actions .icon-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">🍽️</div>
+
+            <div>
+                <h2>Sri Ji Cafe</h2>
+                <p>Restaurant Management</p>
+            </div>
+        </div>
+
+        <div class="menu-label">Management</div>
+
+        <button class="side-btn active" onclick="scrollToSection('dashboardSection')">
+            <span class="side-icon">📊</span>
+            <span>Dashboard</span>
+        </button>
+
+        <button class="side-btn" onclick="scrollToSection('productsSection')">
+            <span class="side-icon">🍔</span>
+            <span>Products</span>
+        </button>
+
+        <button class="side-btn" onclick="scrollToSection('ordersSection')">
+            <span class="side-icon">🧾</span>
+            <span>Orders</span>
+        </button>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-mini">
+                <div class="admin-avatar">A</div>
+
+                <div>
+                    <strong id="adminName">Admin</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <!-- TOP -->
+
+        <div class="topbar">
+
+            <div class="welcome">
+                <h1>Good evening, Admin 👋</h1>
+                <p>Everything you need to manage Sri Ji Cafe.</p>
+            </div>
+
+            <div class="top-actions">
+
+                <button class="icon-btn" onclick="refreshDashboard()" title="Refresh">
+                    ↻
+                </button>
+
+                <button class="logout-btn" onclick="logout()">
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboardSection">
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-head">
+                        <span class="stat-title">TOTAL ORDERS</span>
+                        <div class="stat-icon">🧾</div>
+                    </div>
+
+                    <div class="stat-value" id="totalOrders">0</div>
+                    <div class="stat-note">All customer orders</div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-head">
+                        <span class="stat-title">TOTAL REVENUE</span>
+                        <div class="stat-icon">💰</div>
+                    </div>
+
+                    <div class="stat-value" id="totalRevenue">₹0</div>
+                    <div class="stat-note">Total completed sales</div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-head">
+                        <span class="stat-title">MENU PRODUCTS</span>
+                        <div class="stat-icon">🍔</div>
+                    </div>
+
+                    <div class="stat-value" id="totalProducts">0</div>
+                    <div class="stat-note">Items in your menu</div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-head">
+                        <span class="stat-title">PENDING ORDERS</span>
+                        <div class="stat-icon">⏳</div>
+                    </div>
+
+                    <div class="stat-value" id="pendingOrders">0</div>
+                    <div class="stat-note">Orders needing attention</div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCTS -->
+
+        <section class="section" id="productsSection">
+
+            <div class="section-head">
+
+                <div>
+                    <h2>🍔 Menu Products</h2>
+                    <p>Manage food items, pricing and availability.</p>
+                </div>
+
+                <button class="primary-btn" onclick="openProductModal()">
+                    + Add Product
+                </button>
+
+            </div>
+
+
+            <div class="toolbar">
+
+                <div class="search-box">
+
+                    <span class="search-symbol">🔎</span>
+
+                    <input
+                        type="text"
+                        id="productSearch"
+                        placeholder="Search products..."
+                        autocomplete="off"
+                    >
+
+                    <button
+                        class="clear-btn"
+                        id="clearProductSearch"
+                        onclick="clearProductSearch()"
+                    >
+                        Clear
+                    </button>
+
+                </div>
+
+
+                <select id="productCategoryFilter" class="select-box">
+                    <option value="All">All Categories</option>
+                </select>
+
+
+                <select id="productAvailabilityFilter" class="select-box">
+
+                    <option value="All">All Availability</option>
+                    <option value="Available">Available</option>
+                    <option value="Unavailable">Unavailable</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="chips">
+
+                <button class="chip active" data-category="All">
+                    All
+                </button>
+
+                <button class="chip" data-category="Burger">
+                    🍔 Burgers
+                </button>
+
+                <button class="chip" data-category="Pizza">
+                    🍕 Pizza
+                </button>
+
+                <button class="chip" data-category="Drinks">
+                    🥤 Drinks
+                </button>
+
+                <button class="chip" data-category="Snacks">
+                    🍟 Snacks
+                </button>
+
+            </div>
+
+
+            <div id="productsContainer" class="products-grid"></div>
+
+        </section>
+
+
+        <!-- ORDERS -->
+
+        <section class="section" id="ordersSection">
+
+            <div class="section-head">
+
+                <div>
+                    <h2>🧾 Customer Orders</h2>
+                    <p>Track, update and manage customer orders.</p>
+                </div>
+
+            </div>
+
+
+            <div class="toolbar">
+
+                <div class="search-box">
+
+                    <span class="search-symbol">🔎</span>
+
+                    <input
+                        type="text"
+                        id="orderSearch"
+                        placeholder="Search by order ID, customer or phone..."
+                        autocomplete="off"
+                    >
+
+                    <button
+                        class="clear-btn"
+                        id="clearOrderSearch"
+                        onclick="clearOrderSearch()"
+                    >
+                        Clear
+                    </button>
+
+                </div>
+
+
+                <select id="orderStatusFilter" class="select-box">
+
+                    <option value="All">All Orders</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Confirmed">Confirmed</option>
+                    <option value="Preparing">Preparing</option>
+                    <option value="Delivered">Delivered</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="chips" id="orderChips">
+
+                <button class="chip active" data-status="All">
+                    All
+                </button>
+
+                <button class="chip" data-status="Pending">
+                    ⏳ Pending
+                </button>
+
+                <button class="chip" data-status="Confirmed">
+                    ✓ Confirmed
+                </button>
+
+                <button class="chip" data-status="Preparing">
+                    👨‍🍳 Preparing
+                </button>
+
+                <button class="chip" data-status="Delivered">
+                    🚴 Delivered
+                </button>
+
+                <button class="chip" data-status="Cancelled">
+                    ✕ Cancelled
+                </button>
+
+            </div>
+
+
+            <div id="ordersContainer" class="orders"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- PRODUCT MODAL -->
+
+    <div class="overlay" id="productModal">
+
+        <div class="modal">
+
+            <div class="modal-head">
+
+                <h3 id="productModalTitle">
+                    Add New Product
+                </h3>
+
+                <button class="close-btn" onclick="closeProductModal()">
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="productForm">
+
+                <input type="hidden" id="productId">
+
+
+                <div class="form-group">
+
+                    <label>PRODUCT NAME</label>
+
+                    <input
+                        class="form-control"
+                        id="productName"
+                        type="text"
+                        placeholder="e.g. Cheese Burger"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label>PRICE</label>
+
+                        <input
+                            class="form-control"
+                            id="productPrice"
+                            type="number"
+                            min="0"
+                            placeholder="149"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>CATEGORY</label>
+
+                        <input
+                            class="form-control"
+                            id="productCategory"
+                            type="text"
+                            placeholder="Burger"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>DESCRIPTION</label>
+
+                    <textarea
+                        class="form-control"
+                        id="productDescription"
+                        placeholder="Describe this product..."
+                    ></textarea>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>IMAGE URL</label>
+
+                    <input
+                        class="form-control"
+                        id="productImage"
+                        type="text"
+                        placeholder="https://..."
+                    >
+
+                </div>
+
+
+                <div class="check-row">
+
+                    <input
+                        type="checkbox"
+                        id="productAvailable"
+                        checked
+                    >
+
+                    <label for="productAvailable">
+                        Product is available
+                    </label>
+
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        onclick="closeProductModal()"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+                        Save Product
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ORDER DETAILS -->
+
+    <div class="overlay" id="orderModal">
+
+        <div class="modal">
+
+            <div class="modal-head">
+
+                <h3>Order Details</h3>
+
+                <button class="close-btn" onclick="closeOrderModal()">
+                    ×
+                </button>
+
+            </div>
+
+            <div id="orderDetails"></div>
+
+        </div>
+
+    </div>
+
+
+    <div id="toast" class="toast"></div>
+
+
+    <script src="admin.js"></script>
+
+</body>
+</html>

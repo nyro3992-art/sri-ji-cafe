@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Cart | Sri Ji Cafe</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f7f7f7;
+            color: #222;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 70px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            text-decoration: none;
+            color: #e23744;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .back {
+            text-decoration: none;
+            color: #333;
+            font-weight: 700;
+        }
+
+        /* CONTAINER */
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .title {
+            margin-bottom: 25px;
+        }
+
+        .title h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .title p {
+            color: #777;
+        }
+
+        /* GRID */
+
+        .cart-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 0.8fr;
+            gap: 25px;
+        }
+
+        /* CARD */
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        /* CART ITEM */
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-image {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #eee;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-info h3 {
+            font-size: 18px;
+            margin-bottom: 7px;
+        }
+
+        .item-info p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .item-price {
+            color: #e23744;
+            font-weight: 800;
+            font-size: 17px;
+        }
+
+        /* QUANTITY */
+
+        .quantity-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .quantity-box button {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 7px;
+            background: #eee;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .quantity-box button:hover {
+            background: #ddd;
+        }
+
+        .quantity {
+            min-width: 28px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        /* REMOVE */
+
+        .remove-btn {
+            border: none;
+            background: transparent;
+            color: #e23744;
+            cursor: pointer;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .remove-btn:hover {
+            text-decoration: underline;
+        }
+
+        /* SUMMARY */
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            color: #555;
+        }
+
+        .summary-row.total {
+            border-top: 1px solid #ddd;
+            padding-top: 18px;
+            margin-top: 20px;
+            color: #222;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        /* CHECKOUT BUTTON */
+
+        .checkout-btn {
+            width: 100%;
+            border: none;
+            background: #e23744;
+            color: white;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .checkout-btn:hover {
+            background: #c91f2c;
+        }
+
+        /* CONTINUE */
+
+        .continue-btn {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            color: #e23744;
+            font-weight: 700;
+            margin-top: 18px;
+        }
+
+        /* EMPTY */
+
+        .empty {
+            background: white;
+            border-radius: 15px;
+            padding: 70px 20px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+        }
+
+        .empty-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .empty h2 {
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        .menu-btn {
+            display: inline-block;
+            background: #e23744;
+            color: white;
+            text-decoration: none;
+            padding: 13px 22px;
+            border-radius: 9px;
+            font-weight: 700;
+        }
+
+        /* TOAST */
+
+        #toast {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            background: #222;
+            color: white;
+            padding: 14px 20px;
+            border-radius: 9px;
+            display: none;
+            z-index: 9999;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 800px) {
+
+            .cart-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .container {
+                width: 94%;
+                margin: 25px auto;
+            }
+
+        }
+
+        @media (max-width: 500px) {
+
+            .cart-item {
+                align-items: flex-start;
+            }
+
+            .cart-image {
+                width: 70px;
+                height: 70px;
+            }
+
+            .item-info h3 {
+                font-size: 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <a
+        href="index.html"
+        class="logo"
+    >
+        Sri Ji Cafe
+    </a>
+
+    <a
+        href="menu.html"
+        class="back"
+    >
+        ← Back to Menu
+    </a>
+
+</nav>
+
+
+<!-- MAIN -->
+
+<main class="container">
+
+    <div class="title">
+
+        <h1>Your Cart</h1>
+
+        <p>
+            Review your items before checkout.
+        </p>
+
+    </div>
+
+
+    <!-- CART CONTENT -->
+
+    <div id="cartContent">
+
+        <!-- JavaScript will insert cart here -->
+
+    </div>
+
+
+</main>
+
+
+<div id="toast"></div>
+
+
+<script>
+
+    /* =====================================================
+       CART STORAGE
+       ===================================================== */
+
+    let cart =
+        JSON.parse(
+            localStorage.getItem("sriJiCart")
+        ) || [];
+
+
+    /* =====================================================
+       SAVE CART
+       ===================================================== */
+
+    function saveCart() {
+
+        localStorage.setItem(
+            "sriJiCart",
+            JSON.stringify(cart)
+        );
+
+    }
+
+
+    /* =====================================================
+       DISPLAY CART
+       ===================================================== */
+
+    function displayCart() {
+
+        const container =
+            document.getElementById(
+                "cartContent"
+            );
+
+
+        /*
+         IMPORTANT:
+         Always read latest cart from localStorage.
+        */
+
+        cart =
+            JSON.parse(
+                localStorage.getItem(
+                    "sriJiCart"
+                )
+            ) || [];
+
+
+        /* EMPTY CART */
+
+        if (
+            !Array.isArray(cart) ||
+            cart.length === 0
+        ) {
+
+            container.innerHTML = `
+
+                <div class="empty">
+
+                    <div class="empty-icon">
+                        🛒
+                    </div>
+
+                    <h2>
+                        Your cart is empty
+                    </h2>
+
+                    <p>
+                        Add some delicious food before checkout.
+                    </p>
+
+                    <a
+                        href="menu.html"
+                        class="menu-btn"
+                    >
+                        Go to Menu
+                    </a>
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+        /* CALCULATE TOTAL */
+
+        let subtotal = 0;
+
+
+        const itemsHTML =
+            cart.map(item => {
+
+                const price =
+                    Number(item.price) || 0;
+
+
+                const quantity =
+                    Number(item.quantity) || 1;
+
+
+                const itemTotal =
+                    price * quantity;
+
+
+                subtotal += itemTotal;
+
+
+                return `
+
+                    <div
+                        class="cart-item"
+                    >
+
+                        <img
+                            class="cart-image"
+                            src="${escapeHTML(
+                                item.image ||
+                                "https://via.placeholder.com/100"
+                            )}"
+                            alt="${escapeHTML(
+                                item.name ||
+                                "Food"
+                            )}"
+                            onerror="
+                                this.src='https://via.placeholder.com/100'
+                            "
+                        >
+
+
+                        <div class="item-info">
+
+                            <h3>
+                                ${escapeHTML(
+                                    item.name ||
+                                    "Food"
+                                )}
+                            </h3>
+
+
+                            <p>
+                                ₹${price} × ${quantity}
+                            </p>
+
+
+                            <div
+                                class="quantity-box"
+                            >
+
+                                <button
+                                    onclick="changeQuantity(
+                                        ${item.id},
+                                        -1
+                                    )"
+                                >
+                                    −
+                                </button>
+
+
+                                <span
+                                    class="quantity"
+                                >
+                                    ${quantity}
+                                </span>
+
+
+                                <button
+                                    onclick="changeQuantity(
+                                        ${item.id},
+                                        1
+                                    )"
+                                >
+                                    +
+                                </button>
+
+                            </div>
+
+
+                            <button
+                                class="remove-btn"
+                                onclick="removeItem(
+                                    ${item.id}
+                                )"
+                            >
+                                Remove
+                            </button>
+
+                        </div>
+
+
+                        <div
+                            class="item-price"
+                        >
+                            ₹${itemTotal}
+                        </div>
+
+                    </div>
+
+                `;
+
+            }).join("");
+
+
+        container.innerHTML = `
+
+            <div class="cart-grid">
+
+
+                <!-- ITEMS -->
+
+                <div class="card">
+
+                    <h2>
+                        🛒 Cart Items
+                    </h2>
+
+                    ${itemsHTML}
+
+                </div>
+
+
+                <!-- SUMMARY -->
+
+                <div>
+
+                    <div class="card">
+
+                        <h2>
+                            Order Summary
+                        </h2>
+
+
+                        <div
+                            class="summary-row"
+                        >
+
+                            <span>
+                                Subtotal
+                            </span>
+
+                            <strong>
+                                ₹${subtotal}
+                            </strong>
+
+                        </div>
+
+
+                        <div
+                            class="summary-row"
+                        >
+
+                            <span>
+                                Delivery
+                            </span>
+
+                            <strong>
+                                FREE
+                            </strong>
+
+                        </div>
+
+
+                        <div
+                            class="summary-row total"
+                        >
+
+                            <span>
+                                Total
+                            </span>
+
+                            <span>
+                                ₹${subtotal}
+                            </span>
+
+                        </div>
+
+
+                        <!-- IMPORTANT:
+                             This button DOES NOT
+                             clear the cart.
+                        -->
+
+                        <button
+                            class="checkout-btn"
+                            onclick="goToCheckout()"
+                        >
+                            Proceed to Checkout
+                        </button>
+
+
+                        <a
+                            href="menu.html"
+                            class="continue-btn"
+                        >
+                            ← Continue Shopping
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        `;
+
+    }
+
+
+    /* =====================================================
+       CHANGE QUANTITY
+       ===================================================== */
+
+    function changeQuantity(
+        productId,
+        change
+    ) {
+
+        const item =
+            cart.find(
+                item =>
+                    Number(item.id) ===
+                    Number(productId)
+            );
+
+
+        if (!item) {
+            return;
+        }
+
+
+        item.quantity =
+            Number(item.quantity) +
+            Number(change);
+
+
+        if (item.quantity <= 0) {
+
+            removeItem(productId);
+
+            return;
+
+        }
+
+
+        saveCart();
+
+        displayCart();
+
+    }
+
+
+    /* =====================================================
+       REMOVE ITEM
+       ===================================================== */
+
+    function removeItem(productId) {
+
+        cart =
+            cart.filter(
+                item =>
+                    Number(item.id) !==
+                    Number(productId)
+            );
+
+
+        saveCart();
+
+        displayCart();
+
+        showToast(
+            "Item removed from cart"
+        );
+
+    }
+
+
+    /* =====================================================
+       GO TO CHECKOUT
+       ===================================================== */
+
+    function goToCheckout() {
+
+        /*
+         IMPORTANT:
+         We DO NOT remove sriJiCart here.
+        */
+
+        const currentCart =
+            JSON.parse(
+                localStorage.getItem(
+                    "sriJiCart"
+                )
+            ) || [];
+
+
+        if (
+            !Array.isArray(currentCart) ||
+            currentCart.length === 0
+        ) {
+
+            showToast(
+                "Your cart is empty."
+            );
+
+            return;
+
+        }
+
+
+        /*
+         Keep cart exactly as it is.
+        */
+
+        window.location.href =
+            "checkout.html";
+
+    }
+
+
+    /* =====================================================
+       TOAST
+       ===================================================== */
+
+    function showToast(message) {
+
+        const toast =
+            document.getElementById(
+                "toast"
+            );
+
+
+        toast.textContent =
+            message;
+
+
+        toast.style.display =
+            "block";
+
+
+        setTimeout(() => {
+
+            toast.style.display =
+                "none";
+
+        }, 2500);
+
+    }
+
+
+    /* =====================================================
+       ESCAPE HTML
+       ===================================================== */
+
+    function escapeHTML(value) {
+
+        return String(value)
+
+            .replace(
+                /&/g,
+                "&amp;"
+            )
+
+            .replace(
+                /</g,
+                "&lt;"
+            )
+
+            .replace(
+                />/g,
+                "&gt;"
+            )
+
+            .replace(
+                /"/g,
+                "&quot;"
+            )
+
+            .replace(
+                /'/g,
+                "&#039;"
+            );
+
+    }
+
+
+    /* =====================================================
+       START
+       ===================================================== */
+
+    displayCart();
+
+</script>
+
+
+</body>
+
+</html>

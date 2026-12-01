@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Checkout | Sri Ji Cafe</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f7f7f7;
+            color: #222;
+        }
+
+        .navbar {
+            height: 70px;
+            background: white;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+        }
+
+        .logo {
+            color: #e23744;
+            text-decoration: none;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .back {
+            text-decoration: none;
+            color: #444;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .title {
+            margin-bottom: 25px;
+        }
+
+        .title h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .title p {
+            color: #777;
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 0.8fr;
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+            font-size: 21px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #e23744;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .payment-option input {
+            width: auto;
+        }
+
+        .payment-option strong {
+            display: block;
+        }
+
+        .payment-option span {
+            font-size: 13px;
+            color: #777;
+        }
+
+        .order-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .order-item img {
+            width: 65px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 9px;
+            background: #eee;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-info h4 {
+            margin-bottom: 5px;
+        }
+
+        .item-info p {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .item-price {
+            font-weight: 700;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 14px 0;
+            color: #555;
+        }
+
+        .summary-row.total {
+            border-top: 1px solid #ddd;
+            padding-top: 18px;
+            margin-top: 18px;
+            font-size: 20px;
+            font-weight: 800;
+            color: #222;
+        }
+
+        .place-order {
+            width: 100%;
+            border: none;
+            background: #e23744;
+            color: white;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .place-order:hover {
+            background: #c91f2c;
+        }
+
+        .place-order:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .empty {
+            background: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 15px;
+        }
+
+        .empty h2 {
+            margin-bottom: 12px;
+        }
+
+        .empty p {
+            color: #555;
+        }
+
+        .empty a {
+            display: inline-block;
+            margin-top: 18px;
+            background: #e23744;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .success {
+            display: none;
+            text-align: center;
+            background: white;
+            padding: 60px 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+        }
+
+        .success-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .success h2 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .success p {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+
+        .success a {
+            display: inline-block;
+            background: #e23744;
+            color: white;
+            text-decoration: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            font-weight: 700;
+            margin: 5px;
+        }
+
+        .success a.secondary {
+            background: #222;
+        }
+
+        #toast {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            background: #222;
+            color: white;
+            padding: 14px 20px;
+            border-radius: 8px;
+            display: none;
+            z-index: 9999;
+        }
+
+        @media (max-width: 800px) {
+
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .row {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .container {
+                width: 94%;
+                margin: 25px auto;
+            }
+
+            .success h2 {
+                font-size: 23px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a
+        href="index.html"
+        class="logo"
+    >
+        Sri Ji Cafe
+    </a>
+
+    <a
+        href="cart.html"
+        class="back"
+        onclick="goBackToCart(event)"
+    >
+        ← Back to Cart
+    </a>
+
+</nav>
+
+<main class="container">
+
+    <div
+        class="title"
+        id="pageTitle"
+    >
+
+        <h1>
+            Checkout
+        </h1>
+
+        <p>
+            Complete your details and place your order.
+        </p>
+
+    </div>
+
+    <div id="checkoutContent">
+
+        <div class="checkout-grid">
+
+            <div>
+
+                <div class="card">
+
+                    <h2>
+                        📍 Delivery Details
+                    </h2>
+
+                    <div class="row">
+
+                        <div class="form-group">
+
+                            <label>
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                placeholder="Enter your name"
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>
+                                Phone Number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                placeholder="Enter phone number"
+                                maxlength="10"
+                                inputmode="numeric"
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+                            Address
+                        </label>
+
+                        <textarea
+                            id="address"
+                            placeholder="House no, street, area..."
+                        ></textarea>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="form-group">
+
+                            <label>
+                                City
+                            </label>
+
+                            <input
+                                type="text"
+                                id="city"
+                                value="Rampura"
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>
+                                PIN Code
+                            </label>
+
+                            <input
+                                type="text"
+                                id="pincode"
+                                placeholder="PIN code"
+                                maxlength="6"
+                                inputmode="numeric"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <h2>
+                        💳 Payment Method
+                    </h2>
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="COD"
+                            checked
+                        >
+
+                        <div>
+
+                            <strong>
+                                Cash on Delivery
+                            </strong>
+
+                            <span>
+                                Pay when your order arrives.
+                            </span>
+
+                        </div>
+
+                    </label>
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="ONLINE"
+                        >
+
+                        <div>
+
+                            <strong>
+                                Online Payment
+                            </strong>
+
+                            <span>
+                                Online payment integration can be added later.
+                            </span>
+
+                        </div>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+            <div>
+
+                <div class="card">
+
+                    <h2>
+                        🛒 Your Order
+                    </h2>
+
+                    <div id="orderItems"></div>
+
+                    <div class="summary-row">
+
+                        <span>
+                            Subtotal
+                        </span>
+
+                        <strong id="subtotal">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+                    <div class="summary-row">
+
+                        <span>
+                            Discount
+                        </span>
+
+                        <strong id="discount">
+                            - ₹0
+                        </strong>
+
+                    </div>
+
+                    <div class="summary-row">
+
+                        <span>
+                            Delivery
+                        </span>
+
+                        <strong>
+                            FREE
+                        </strong>
+
+                    </div>
+
+                    <div class="summary-row total">
+
+                        <span>
+                            Total
+                        </span>
+
+                        <span id="total">
+                            ₹0
+                        </span>
+
+                    </div>
+
+                    <button
+                        class="place-order"
+                        id="placeOrderBtn"
+                        onclick="placeOrder()"
+                    >
+                        Place Order
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div
+        class="success"
+        id="successBox"
+    >
+
+        <div class="success-icon">
+            ✅
+        </div>
+
+        <h2>
+            Order Placed Successfully!
+        </h2>
+
+        <p id="successMessage">
+            Your order has been placed successfully.
+        </p>
+
+        <a
+            href="my-orders.html"
+            class="secondary"
+            onclick="clearSuccessState()"
+        >
+            View My Orders
+        </a>
+
+        <a
+            href="menu.html"
+            onclick="clearSuccessState()"
+        >
+            Continue Shopping
+        </a>
+
+    </div>
+
+</main>
+
+<div id="toast"></div>
+
+<script>
+
+    const API_URL =
+        "http://localhost:5000/api";
+
+    let cart =
+        JSON.parse(
+            localStorage.getItem("sriJiCart")
+        ) || [];
+
+    let couponDiscount =
+        Number(
+            localStorage.getItem(
+                "sriJiCouponDiscount"
+            )
+        ) || 0;
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function () {
+
+            const successState =
+                sessionStorage.getItem(
+                    "sriJiOrderSuccess"
+                );
+
+            if (successState) {
+
+                let successData = {};
+
+                try {
+
+                    successData =
+                        JSON.parse(
+                            successState
+                        );
+
+                } catch (error) {
+
+                    successData = {};
+
+                }
+
+                showSuccessScreen(
+                    successData.orderId || ""
+                );
+
+                return;
+            }
+
+            loadUserData();
+
+            displayOrder();
+
+        }
+    );
+
+    /* =====================================================
+       LOAD LOGGED-IN USER
+    ===================================================== */
+
+    function getLoggedInUser() {
+
+        try {
+
+            const user =
+                JSON.parse(
+                    localStorage.getItem(
+                        "sriJiUser"
+                    )
+                );
+
+            return user || null;
+
+        } catch (error) {
+
+            console.error(
+                "USER DATA ERROR:",
+                error
+            );
+
+            return null;
+        }
+
+    }
+
+    function loadUserData() {
+
+        const user =
+            getLoggedInUser();
+
+        if (!user) {
+            return;
+        }
+
+        if (user.name) {
+
+            document.getElementById(
+                "name"
+            ).value =
+                user.name;
+
+        }
+
+        if (user.phone) {
+
+            document.getElementById(
+                "phone"
+            ).value =
+                user.phone;
+
+        }
+
+    }
+
+    /* =====================================================
+       DISPLAY ORDER
+    ===================================================== */
+
+    function displayOrder() {
+
+        const container =
+            document.getElementById(
+                "orderItems"
+            );
+
+        if (!container) {
+            return;
+        }
+
+        if (
+            !Array.isArray(cart) ||
+            cart.length === 0
+        ) {
+
+            document.getElementById(
+                "checkoutContent"
+            ).innerHTML = `
+
+                <div class="empty">
+
+                    <h2>
+                        Your cart is empty
+                    </h2>
+
+                    <p>
+                        Add some delicious food before checkout.
+                    </p>
+
+                    <a href="menu.html">
+                        Go to Menu
+                    </a>
+
+                </div>
+
+            `;
+
+            return;
+        }
+
+        let subtotal = 0;
+
+        container.innerHTML =
+            cart.map(function (item) {
+
+                const price =
+                    Number(item.price) || 0;
+
+                const quantity =
+                    Number(item.quantity) || 1;
+
+                const itemTotal =
+                    price * quantity;
+
+                subtotal += itemTotal;
+
+                return `
+
+                    <div class="order-item">
+
+                        <img
+                            src="${escapeHTML(
+                                item.image ||
+                                "https://via.placeholder.com/100"
+                            )}"
+                            alt="${escapeHTML(
+                                item.name ||
+                                "Food"
+                            )}"
+                            onerror="
+                                this.onerror=null;
+                                this.src='https://via.placeholder.com/100';
+                            "
+                        >
+
+                        <div class="item-info">
+
+                            <h4>
+                                ${escapeHTML(
+                                    item.name ||
+                                    "Food"
+                                )}
+                            </h4>
+
+                            <p>
+                                ₹${price} × ${quantity}
+                            </p>
+
+                        </div>
+
+                        <div class="item-price">
+                            ₹${itemTotal}
+                        </div>
+
+                    </div>
+
+                `;
+
+            }).join("");
+
+        const discount =
+            Math.min(
+                Math.max(
+                    couponDiscount,
+                    0
+                ),
+                subtotal
+            );
+
+        const total =
+            Math.max(
+                0,
+                subtotal -
+                discount
+            );
+
+        document.getElementById(
+            "subtotal"
+        ).textContent =
+            `₹${subtotal}`;
+
+        document.getElementById(
+            "discount"
+        ).textContent =
+            `- ₹${discount}`;
+
+        document.getElementById(
+            "total"
+        ).textContent =
+            `₹${total}`;
+
+    }
+
+    /* =====================================================
+       PLACE ORDER
+    ===================================================== */
+
+    async function placeOrder() {
+
+        if (
+            !Array.isArray(cart) ||
+            cart.length === 0
+        ) {
+
+            showToast(
+                "Your cart is empty."
+            );
+
+            return;
+        }
+
+        const name =
+            document.getElementById(
+                "name"
+            ).value.trim();
+
+        const phone =
+            document.getElementById(
+                "phone"
+            ).value.trim();
+
+        const address =
+            document.getElementById(
+                "address"
+            ).value.trim();
+
+        const city =
+            document.getElementById(
+                "city"
+            ).value.trim();
+
+        const pincode =
+            document.getElementById(
+                "pincode"
+            ).value.trim();
+
+        const paymentElement =
+            document.querySelector(
+                'input[name="payment"]:checked'
+            );
+
+        const payment =
+            paymentElement
+                ? paymentElement.value
+                : "COD";
+
+        /* VALIDATION */
+
+        if (!name) {
+
+            showToast(
+                "Please enter your name."
+            );
+
+            return;
+        }
+
+        if (
+            !/^[0-9]{10}$/.test(phone)
+        ) {
+
+            showToast(
+                "Please enter a valid 10-digit phone number."
+            );
+
+            return;
+        }
+
+        if (!address) {
+
+            showToast(
+                "Please enter your delivery address."
+            );
+
+            return;
+        }
+
+        if (!city) {
+
+            showToast(
+                "Please enter your city."
+            );
+
+            return;
+        }
+
+        if (
+            !/^[0-9]{6}$/.test(pincode)
+        ) {
+
+            showToast(
+                "Please enter a valid 6-digit PIN code."
+            );
+
+            return;
+        }
+
+        if (payment === "ONLINE") {
+
+            showToast(
+                "Online payment will be added later. Please choose COD."
+            );
+
+            return;
+        }
+
+        /* =================================================
+           GET USER
+        ================================================= */
+
+        const user =
+            getLoggedInUser();
+
+        /*
+         IMPORTANT:
+         Order must belong to a logged-in user.
+        */
+
+        if (!user) {
+
+            showToast(
+                "Please login before placing an order."
+            );
+
+            setTimeout(
+                function () {
+
+                    window.location.href =
+                        "login.html";
+
+                },
+                1200
+            );
+
+            return;
+        }
+
+        const userId =
+            user.id ??
+            user._id ??
+            null;
+
+        if (
+            userId === null ||
+            userId === undefined ||
+            userId === ""
+        ) {
+
+            console.error(
+                "Logged-in user does not have an ID:",
+                user
+            );
+
+            showToast(
+                "Your account information is incomplete. Please login again."
+            );
+
+            return;
+        }
+
+        /* TOTALS */
+
+        const subtotal =
+            cart.reduce(
+                function (
+                    sum,
+                    item
+                ) {
+
+                    const price =
+                        Number(
+                            item.price
+                        ) || 0;
+
+                    const quantity =
+                        Number(
+                            item.quantity
+                        ) || 1;
+
+                    return (
+                        sum +
+                        price *
+                        quantity
+                    );
+
+                },
+                0
+            );
+
+        const discount =
+            Math.min(
+                Math.max(
+                    couponDiscount,
+                    0
+                ),
+                subtotal
+            );
+
+        const deliveryFee = 0;
+
+        const total =
+            Math.max(
+                0,
+                subtotal -
+                discount +
+                deliveryFee
+            );
+
+        /* =================================================
+           ORDER DATA
+        ================================================= */
+
+        const orderData = {
+
+            userId:
+                userId,
+
+            customer: {
+
+                name:
+                    name,
+
+                phone:
+                    phone,
+
+                address:
+                    address,
+
+                city:
+                    city,
+
+                pincode:
+                    pincode
+
+            },
+
+            customerName:
+                name,
+
+            phone:
+                phone,
+
+            address:
+                address,
+
+            city:
+                city,
+
+            pincode:
+                pincode,
+
+            items:
+                cart,
+
+            subtotal:
+                subtotal,
+
+            discount:
+                discount,
+
+            deliveryFee:
+                deliveryFee,
+
+            total:
+                total,
+
+            paymentMethod:
+                payment,
+
+            status:
+                "Pending",
+
+            createdAt:
+                new Date().toISOString()
+
+        };
+
+        console.log(
+            "ORDER DATA:",
+            orderData
+        );
+
+        const button =
+            document.getElementById(
+                "placeOrderBtn"
+            );
+
+        button.disabled =
+            true;
+
+        button.textContent =
+            "Placing Order...";
+
+        try {
+
+            const response =
+                await fetch(
+                    `${API_URL}/orders`,
+                    {
+
+                        method:
+                            "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/json"
+
+                        },
+
+                        body:
+                            JSON.stringify(
+                                orderData
+                            )
+
+                    }
+                );
+
+            let data;
+
+            try {
+
+                data =
+                    await response.json();
+
+            } catch (jsonError) {
+
+                throw new Error(
+                    "Server returned an invalid response."
+                );
+
+            }
+
+            console.log(
+                "ORDER RESPONSE:",
+                data
+            );
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.message ||
+                    "Order could not be placed."
+                );
+
+            }
+
+            if (
+                !data.success ||
+                !data.order
+            ) {
+
+                throw new Error(
+                    data.message ||
+                    "Invalid order response from server."
+                );
+
+            }
+
+            const order =
+                data.order;
+
+            const orderId =
+                order.orderId ||
+                order.id ||
+                "";
+
+            /*
+             IMPORTANT:
+             Save success state before clearing cart.
+            */
+
+            sessionStorage.setItem(
+
+                "sriJiOrderSuccess",
+
+                JSON.stringify({
+
+                    orderId:
+                        String(orderId),
+
+                    userId:
+                        String(userId),
+
+                    placedAt:
+                        new Date().toISOString()
+
+                })
+
+            );
+
+            /*
+             Clear cart only after
+             successful backend response.
+            */
+
+            localStorage.removeItem(
+                "sriJiCart"
+            );
+
+            localStorage.removeItem(
+                "sriJiCouponDiscount"
+            );
+
+            cart = [];
+
+            showSuccessScreen(
+                orderId
+            );
+
+        } catch (error) {
+
+            console.error(
+                "ORDER ERROR:",
+                error
+            );
+
+            showToast(
+                error.message ||
+                "Something went wrong while placing order."
+            );
+
+            button.disabled =
+                false;
+
+            button.textContent =
+                "Place Order";
+
+        }
+
+    }
+
+    /* =====================================================
+       SUCCESS SCREEN
+    ===================================================== */
+
+    function showSuccessScreen(
+        orderId
+    ) {
+
+        const checkoutContent =
+            document.getElementById(
+                "checkoutContent"
+            );
+
+        const successBox =
+            document.getElementById(
+                "successBox"
+            );
+
+        const pageTitle =
+            document.getElementById(
+                "pageTitle"
+            );
+
+        if (checkoutContent) {
+
+            checkoutContent.style.display =
+                "none";
+
+        }
+
+        if (pageTitle) {
+
+            pageTitle.innerHTML = `
+
+                <h1>
+                    Order Confirmed
+                </h1>
+
+                <p>
+                    Thank you for ordering from Sri Ji Cafe.
+                </p>
+
+            `;
+
+        }
+
+        if (successBox) {
+
+            successBox.style.display =
+                "block";
+
+        }
+
+        const successMessage =
+            document.getElementById(
+                "successMessage"
+            );
+
+        if (successMessage) {
+
+            if (orderId) {
+
+                successMessage.textContent =
+                    `Your order ID is #${orderId}. Your order has been placed successfully.`;
+
+            } else {
+
+                successMessage.textContent =
+                    "Your order has been placed successfully.";
+
+            }
+
+        }
+
+    }
+
+    /* =====================================================
+       CLEAR SUCCESS STATE
+    ===================================================== */
+
+    function clearSuccessState() {
+
+        sessionStorage.removeItem(
+            "sriJiOrderSuccess"
+        );
+
+    }
+
+    /* =====================================================
+       BACK TO CART
+    ===================================================== */
+
+    function goBackToCart(event) {
+
+        const successState =
+            sessionStorage.getItem(
+                "sriJiOrderSuccess"
+            );
+
+        if (successState) {
+
+            event.preventDefault();
+
+            clearSuccessState();
+
+            window.location.href =
+                "cart.html";
+
+        }
+
+    }
+
+    /* =====================================================
+       TOAST
+    ===================================================== */
+
+    function showToast(
+        message
+    ) {
+
+        const toast =
+            document.getElementById(
+                "toast"
+            );
+
+        if (!toast) {
+            return;
+        }
+
+        toast.textContent =
+            message;
+
+        toast.style.display =
+            "block";
+
+        clearTimeout(
+            window.checkoutToastTimer
+        );
+
+        window.checkoutToastTimer =
+            setTimeout(
+                function () {
+
+                    toast.style.display =
+                        "none";
+
+                },
+                3000
+            );
+
+    }
+
+    /* =====================================================
+       ESCAPE HTML
+    ===================================================== */
+
+    function escapeHTML(
+        value
+    ) {
+
+        return String(value)
+
+            .replace(
+                /&/g,
+                "&amp;"
+            )
+
+            .replace(
+                /</g,
+                "&lt;"
+            )
+
+            .replace(
+                />/g,
+                "&gt;"
+            )
+
+            .replace(
+                /"/g,
+                "&quot;"
+            )
+
+            .replace(
+                /'/g,
+                "&#039;"
+            );
+
+    }
+
+    /* =====================================================
+       GLOBAL FUNCTIONS
+    ===================================================== */
+
+    window.placeOrder =
+        placeOrder;
+
+    window.showToast =
+        showToast;
+
+    window.clearSuccessState =
+        clearSuccessState;
+
+    window.goBackToCart =
+        goBackToCart;
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Menu | Sri Ji Cafe</title>
+
+
+    <!-- Google Font -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <!-- Main Website CSS -->
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+
+    <style>
+
+        .menu-page {
+            padding: 120px 5% 70px;
+            background: #f8f8f8;
+            min-height: 100vh;
+        }
+
+        .menu-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .menu-header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .menu-header p {
+            color: #6b7280;
+        }
+
+        .menu-search {
+            max-width: 650px;
+            margin: 25px auto;
+            display: flex;
+            background: white;
+            border-radius: 14px;
+            padding: 6px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .menu-search input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 15px;
+            font-size: 15px;
+            font-family: inherit;
+            min-width: 0;
+        }
+
+        .menu-search button {
+            border: none;
+            background: #ff5a1f;
+            color: white;
+            padding: 0 22px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .menu-search button:hover {
+            background: #e94d16;
+        }
+
+        .menu-categories {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 30px 0 40px;
+        }
+
+        .menu-category {
+            border: 1px solid #e5e7eb;
+            background: white;
+            padding: 11px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+        .menu-category:hover,
+        .menu-category.active {
+            background: #ff5a1f;
+            color: white;
+            border-color: #ff5a1f;
+        }
+
+        .menu-result {
+            max-width: 1400px;
+            margin: 0 auto 20px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .menu-grid {
+            max-width: 1400px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+            transition: 0.25s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .menu-card-image {
+            height: 210px;
+            position: relative;
+            overflow: hidden;
+            background: #f1f1f1;
+        }
+
+        .menu-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .menu-card:hover .menu-card-image img {
+            transform: scale(1.05);
+        }
+
+        .menu-veg {
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            background: white;
+            padding: 5px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .menu-offer {
+            position: absolute;
+            right: 12px;
+            top: 12px;
+            background: #16a34a;
+            color: white;
+            padding: 6px 9px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .menu-card-body {
+            padding: 18px;
+        }
+
+        .menu-card-body h3 {
+            margin-bottom: 7px;
+            font-size: 18px;
+            color: #111827;
+        }
+
+        .menu-category-name {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .menu-description {
+            color: #6b7280;
+            font-size: 13px;
+            line-height: 1.5;
+            min-height: 40px;
+        }
+
+        .menu-rating {
+            margin: 12px 0;
+            font-size: 13px;
+            color: #f59e0b;
+        }
+
+        .menu-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .menu-price {
+            font-size: 18px;
+            font-weight: 800;
+            color: #111827;
+        }
+
+        .menu-old-price {
+            color: #999;
+            text-decoration: line-through;
+            font-size: 13px;
+            margin-left: 5px;
+        }
+
+        .menu-buy {
+            border: none;
+            background: #ff5a1f;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 9px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+
+        .menu-buy:hover {
+            background: #e94d16;
+            transform: translateY(-1px);
+        }
+
+        .empty-menu {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .empty-menu i {
+            font-size: 45px;
+            color: #bbb;
+            margin-bottom: 15px;
+        }
+
+        .empty-menu h3 {
+            margin-bottom: 8px;
+        }
+
+        .empty-menu p {
+            color: #777;
+        }
+
+        @media (max-width: 1100px) {
+            .menu-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 800px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .menu-header h1 {
+                font-size: 34px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-page {
+                padding-left: 4%;
+                padding-right: 4%;
+            }
+
+            .menu-header h1 {
+                font-size: 30px;
+            }
+
+            .menu-search input {
+                min-width: 0;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a
+                href="index.html"
+                class="logo"
+            >
+                <span>Sri Ji</span> Cafe
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a
+                    href="menu.html"
+                    class="active"
+                >
+                    Menu
+                </a>
+
+                <a href="index.html#offers">
+                    Offers
+                </a>
+
+                <a href="index.html#about">
+                    About
+                </a>
+
+            </nav>
+
+            <div class="nav-actions">
+
+                <a
+                    href="login.html"
+                    class="login-btn"
+                >
+                    <i class="fa-regular fa-user"></i>
+                    Login
+                </a>
+
+                <a
+                    href="cart.html"
+                    class="cart-btn"
+                >
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Cart
+                    <span id="cartCount">
+                        0
+                    </span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MENU -->
+
+    <main class="menu-page">
+
+        <div class="menu-header">
+
+            <h1>
+                Our Menu 🍽️
+            </h1>
+
+            <p>
+                Fresh food, great taste and something for everyone.
+            </p>
+
+            <div class="menu-search">
+
+                <input
+                    type="text"
+                    id="menuSearch"
+                    placeholder="Search pizza, burger, momos..."
+                    autocomplete="off"
+                >
+
+                <button
+                    type="button"
+                    id="searchBtn"
+                >
+                    <i class="fa-solid fa-search"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- CATEGORIES -->
+
+        <div class="menu-categories">
+
+            <button
+                type="button"
+                class="menu-category active"
+                data-category="All"
+            >
+                All
+            </button>
+
+            <button
+                type="button"
+                class="menu-category"
+                data-category="Pizza"
+            >
+                🍕 Pizza
+            </button>
+
+            <button
+                type="button"
+                class="menu-category"
+                data-category="Burger"
+            >
+                🍔 Burger
+            </button>
+
+            <button
+                type="button"
+                class="menu-category"
+                data-category="Momos"
+            >
+                🥟 Momos
+            </button>
+
+            <button
+                type="button"
+                class="menu-category"
+                data-category="Snacks"
+            >
+                🍟 Snacks
+            </button>
+
+            <button
+                type="button"
+                class="menu-category"
+                data-category="Chinese"
+            >
+                🍜 Chinese
+            </button>
+
+            <button
+                type="button"
+                class="menu-category"
+                data-category="Pasta"
+            >
+                🍝 Pasta
+            </button>
+
+            <button
+                type="button"
+                class="menu-category"
+                data-category="Sandwich"
+            >
+                🥪 Sandwich
+            </button>
+
+            <button
+                type="button"
+                class="menu-category"
+                data-category="Coffee"
+            >
+                ☕ Coffee
+            </button>
+
+            <button
+                type="button"
+                class="menu-category"
+                data-category="Drinks"
+            >
+                🥤 Drinks
+            </button>
+
+            <button
+                type="button"
+                class="menu-category"
+                data-category="Dessert"
+            >
+                🍰 Dessert
+            </button>
+
+        </div>
+
+
+        <!-- RESULT -->
+
+        <div
+            class="menu-result"
+            id="menuResult"
+        >
+            Loading menu...
+        </div>
+
+
+        <!-- PRODUCT GRID -->
+
+        <div
+            class="menu-grid"
+            id="menuGrid"
+        >
+
+            <div class="empty-menu">
+
+                <i class="fa-solid fa-spinner fa-spin"></i>
+
+                <h3>
+                    Loading delicious food...
+                </h3>
+
+                <p>
+                    Please wait...
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- TOAST -->
+
+    <div
+        id="toast"
+        class="toast"
+    >
+        <span id="toastMessage"></span>
+    </div>
+
+
+    <!-- EXISTING WEBSITE SCRIPT -->
+
+    <script src="script.js"></script>
+
+
+    <!-- MENU SCRIPT -->
+
+    <script>
+
+        /* =====================================================
+           API
+        ===================================================== */
+
+        /*
+            IMPORTANT:
+            Relative API path is used so the website works
+            on laptop, phone and Cloudflare public link.
+        */
+
+        const MENU_API = "/api";
+
+
+        let menuProducts = [];
+
+        let selectedCategory = "All";
+
+
+        /* =====================================================
+           PAGE LOAD
+        ===================================================== */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                loadMenuProducts();
+
+                setupMenuCategories();
+
+                setupMenuSearch();
+
+                if (
+                    typeof updateCartCount ===
+                    "function"
+                ) {
+
+                    updateCartCount();
+
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           LOAD PRODUCTS
+        ===================================================== */
+
+        async function loadMenuProducts() {
+
+            const grid =
+                document.getElementById(
+                    "menuGrid"
+                );
+
+            const result =
+                document.getElementById(
+                    "menuResult"
+                );
+
+            try {
+
+                console.log(
+                    "Loading products from:",
+                    `${MENU_API}/products`
+                );
+
+                const response =
+                    await fetch(
+                        `${MENU_API}/products`
+                    );
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        `HTTP ${response.status}`
+                    );
+
+                }
+
+                const data =
+                    await response.json();
+
+                console.log(
+                    "Products API response:",
+                    data
+                );
+
+
+                if (
+                    Array.isArray(data)
+                ) {
+
+                    menuProducts = data;
+
+                }
+
+                else if (
+                    data &&
+                    Array.isArray(
+                        data.products
+                    )
+                ) {
+
+                    menuProducts =
+                        data.products;
+
+                }
+
+                else {
+
+                    throw new Error(
+                        "Invalid products response"
+                    );
+
+                }
+
+
+                console.log(
+                    "Products loaded:",
+                    menuProducts.length
+                );
+
+
+                renderMenuProducts();
+
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    "Products failed:",
+                    error
+                );
+
+                if (result) {
+
+                    result.textContent =
+                        "Unable to load products.";
+
+                }
+
+                if (grid) {
+
+                    grid.innerHTML = `
+
+                        <div class="empty-menu">
+
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+
+                            <h3>
+                                Unable to load menu
+                            </h3>
+
+                            <p>
+                                Please make sure the Sri Ji Cafe backend is running.
+                            </p>
+
+                        </div>
+
+                    `;
+
+                }
+
+            }
+
+        }
+
+
+        /* =====================================================
+           RENDER PRODUCTS
+        ===================================================== */
+
+        function renderMenuProducts() {
+
+            const searchInput =
+                document.getElementById(
+                    "menuSearch"
+                );
+
+            const searchText =
+                searchInput
+                    ? String(
+                        searchInput.value || ""
+                    )
+                        .toLowerCase()
+                        .trim()
+                    : "";
+
+
+            const selected =
+                String(
+                    selectedCategory || "All"
+                )
+                    .toLowerCase()
+                    .trim();
+
+
+            const filteredProducts =
+                menuProducts.filter(
+                    function (product) {
+
+                        const category =
+                            String(
+                                product.category ||
+                                ""
+                            )
+                                .toLowerCase()
+                                .trim();
+
+
+                        const name =
+                            String(
+                                product.name ||
+                                ""
+                            )
+                                .toLowerCase();
+
+
+                        const description =
+                            String(
+                                product.description ||
+                                ""
+                            )
+                                .toLowerCase();
+
+
+                        const categoryMatch =
+                            selected === "all" ||
+                            category === selected;
+
+
+                        const searchMatch =
+                            searchText === "" ||
+
+                            name.includes(
+                                searchText
+                            ) ||
+
+                            category.includes(
+                                searchText
+                            ) ||
+
+                            description.includes(
+                                searchText
+                            );
+
+
+                        return (
+                            categoryMatch &&
+                            searchMatch
+                        );
+
+                    }
+                );
+
+
+            const grid =
+                document.getElementById(
+                    "menuGrid"
+                );
+
+
+            const result =
+                document.getElementById(
+                    "menuResult"
+                );
+
+
+            if (result) {
+
+                result.textContent =
+                    `${filteredProducts.length} items found`;
+
+            }
+
+
+            if (!grid) {
+
+                console.error(
+                    "menuGrid not found"
+                );
+
+                return;
+
+            }
+
+
+            if (
+                filteredProducts.length === 0
+            ) {
+
+                grid.innerHTML = `
+
+                    <div class="empty-menu">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <h3>
+                            No food found
+                        </h3>
+
+                        <p>
+                            Try another search or category.
+                        </p>
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+            grid.innerHTML =
+                filteredProducts
+                    .map(
+                        createMenuCard
+                    )
+                    .join("");
+
+        }
+
+
+        /* =====================================================
+           CREATE PRODUCT CARD
+        ===================================================== */
+
+        function createMenuCard(
+            product
+        ) {
+
+            const name =
+                String(
+                    product.name ||
+                    "Unnamed Product"
+                );
+
+
+            const category =
+                String(
+                    product.category ||
+                    "Other"
+                );
+
+
+            const description =
+                String(
+                    product.description ||
+                    ""
+                );
+
+
+            const image =
+                String(
+                    product.image ||
+                    ""
+                );
+
+
+            const price =
+                Number(
+                    product.price || 0
+                );
+
+
+            let discountPrice =
+                price;
+
+
+            if (
+                product.discountPrice !==
+                undefined &&
+                product.discountPrice !==
+                null &&
+                product.discountPrice !==
+                ""
+            ) {
+
+                discountPrice =
+                    Number(
+                        product.discountPrice
+                    );
+
+            }
+
+
+            if (
+                Number.isNaN(
+                    discountPrice
+                )
+            ) {
+
+                discountPrice =
+                    price;
+
+            }
+
+
+            let discount = 0;
+
+
+            if (
+                price > 0 &&
+                discountPrice > 0 &&
+                discountPrice < price
+            ) {
+
+                discount =
+                    Math.round(
+                        (
+                            (
+                                price -
+                                discountPrice
+                            ) /
+                            price
+                        ) * 100
+                    );
+
+            }
+
+
+            const rating =
+                product.rating ||
+                "New";
+
+
+            const prepTime =
+                product.prepTime ||
+                "";
+
+
+            const isVeg =
+                product.veg === true;
+
+
+            const productId =
+                String(
+                    product.id || ""
+                );
+
+
+            return `
+
+                <article class="menu-card">
+
+                    <div class="menu-card-image">
+
+                        ${
+                            image
+
+                            ? `
+
+                                <img
+                                    src="${escapeHTML(image)}"
+                                    alt="${escapeHTML(name)}"
+                                    loading="lazy"
+                                    onerror="this.style.display='none';"
+                                >
+
+                              `
+
+                            : `
+
+                                <div
+                                    style="
+                                        width:100%;
+                                        height:100%;
+                                        display:flex;
+                                        align-items:center;
+                                        justify-content:center;
+                                        font-size:50px;
+                                        background:#f3f3f3;
+                                    "
+                                >
+                                    🍽️
+                                </div>
+
+                              `
+                        }
+
+
+                        <span class="menu-veg">
+
+                            ${
+                                isVeg
+                                    ? "🟢 Veg"
+                                    : "🔴 Non-Veg"
+                            }
+
+                        </span>
+
+
+                        ${
+                            discount > 0
+
+                                ? `
+
+                                    <span class="menu-offer">
+
+                                        ${discount}% OFF
+
+                                    </span>
+
+                                  `
+
+                                : ""
+
+                        }
+
+                    </div>
+
+
+                    <div class="menu-card-body">
+
+                        <h3>
+                            ${escapeHTML(name)}
+                        </h3>
+
+
+                        <div class="menu-category-name">
+
+                            ${escapeHTML(category)}
+
+                            ${
+                                prepTime
+                                    ? ` • ${escapeHTML(prepTime)}`
+                                    : ""
+                            }
+
+                        </div>
+
+
+                        <p class="menu-description">
+
+                            ${
+                                description
+                                    ? escapeHTML(
+                                        description
+                                    )
+                                    : "Fresh and delicious."
+                            }
+
+                        </p>
+
+
+                        <div class="menu-rating">
+
+                            ⭐
+
+                            ${escapeHTML(
+                                String(rating)
+                            )}
+
+                        </div>
+
+
+                        <div class="menu-bottom">
+
+                            <div class="menu-price">
+
+                                ₹${discountPrice}
+
+                                ${
+                                    discount > 0
+
+                                        ? `
+
+                                            <span class="menu-old-price">
+
+                                                ₹${price}
+
+                                            </span>
+
+                                          `
+
+                                        : ""
+
+                                }
+
+                            </div>
+
+
+                            <button
+                                type="button"
+                                class="menu-buy"
+                                onclick="openProduct('${escapeHTML(productId)}')"
+                            >
+
+                                View & Buy
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            `;
+
+        }
+
+
+        /* =====================================================
+           OPEN PRODUCT
+        ===================================================== */
+
+        function openProduct(
+            productId
+        ) {
+
+            window.location.href =
+                `product.html?id=${encodeURIComponent(productId)}`;
+
+        }
+
+
+        /* =====================================================
+           CATEGORY FILTER
+        ===================================================== */
+
+        function setupMenuCategories() {
+
+            const buttons =
+                document.querySelectorAll(
+                    ".menu-category"
+                );
+
+
+            buttons.forEach(
+                function (button) {
+
+                    button.addEventListener(
+                        "click",
+                        function () {
+
+                            buttons.forEach(
+                                function (btn) {
+
+                                    btn.classList.remove(
+                                        "active"
+                                    );
+
+                                }
+                            );
+
+
+                            button.classList.add(
+                                "active"
+                            );
+
+
+                            selectedCategory =
+                                button.dataset.category ||
+                                "All";
+
+
+                            renderMenuProducts();
+
+                        }
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           SEARCH
+        ===================================================== */
+
+        function setupMenuSearch() {
+
+            const input =
+                document.getElementById(
+                    "menuSearch"
+                );
+
+
+            if (input) {
+
+                input.addEventListener(
+                    "input",
+                    function () {
+
+                        renderMenuProducts();
+
+                    }
+                );
+
+            }
+
+
+            const searchButton =
+                document.getElementById(
+                    "searchBtn"
+                );
+
+
+            if (searchButton) {
+
+                searchButton.addEventListener(
+                    "click",
+                    function () {
+
+                        renderMenuProducts();
+
+                    }
+                );
+
+            }
+
+        }
+
+
+        /* =====================================================
+           SAFE HTML
+        ===================================================== */
+
+        function escapeHTML(
+            value
+        ) {
+
+            return String(
+                value ?? ""
+            )
+                .replace(
+                    /&/g,
+                    "&amp;"
+                )
+                .replace(
+                    /</g,
+                    "&lt;"
+                )
+                .replace(
+                    />/g,
+                    "&gt;"
+                )
+                .replace(
+                    /"/g,
+                    "&quot;"
+                )
+                .replace(
+                    /'/g,
+                    "&#039;"
+                );
+
+        }
+
+    </script>
+
+</body>
+
+</html>

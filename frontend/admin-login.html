@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | Sri Ji Cafe</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, Helvetica, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fff7ed,
+                    #ffedd5,
+                    #fed7aa
+                );
+
+            padding: 20px;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .login-card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 38px 32px;
+
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.12);
+
+            border: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .logo {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 18px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #111827;
+            color: #ffffff;
+
+            font-size: 30px;
+            font-weight: 800;
+
+            box-shadow:
+                0 10px 25px rgba(0, 0, 0, 0.18);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .brand h1 {
+            font-size: 27px;
+            color: #111827;
+            margin-bottom: 7px;
+        }
+
+        .brand p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .admin-badge {
+            display: inline-block;
+            margin-top: 12px;
+
+            padding: 6px 12px;
+            border-radius: 999px;
+
+            background: #fff7ed;
+            color: #ea580c;
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+
+            color: #374151;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            height: 52px;
+
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+
+            padding: 0 48px 0 45px;
+
+            font-size: 15px;
+            outline: none;
+            background: #ffffff;
+
+            transition:
+                border-color 0.2s,
+                box-shadow 0.2s;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #f97316;
+
+            box-shadow:
+                0 0 0 4px rgba(249, 115, 22, 0.10);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            font-size: 18px;
+            pointer-events: none;
+        }
+
+        .password-toggle {
+            position: absolute;
+
+            right: 13px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            border: none;
+            background: transparent;
+
+            cursor: pointer;
+
+            font-size: 17px;
+            color: #6b7280;
+
+            padding: 5px;
+        }
+
+        .password-toggle:hover {
+            color: #111827;
+        }
+
+        .login-button {
+            width: 100%;
+            height: 52px;
+
+            border: none;
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f97316,
+                    #ea580c
+                );
+
+            color: #ffffff;
+
+            font-size: 16px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.2s,
+                box-shadow 0.2s,
+                opacity 0.2s;
+        }
+
+        .login-button:hover {
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 10px 25px rgba(234, 88, 12, 0.25);
+        }
+
+        .login-button:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+
+            transform: none;
+            box-shadow: none;
+        }
+
+        .error-box,
+        .success-box {
+            display: none;
+
+            padding: 12px 14px;
+            border-radius: 10px;
+
+            margin-bottom: 18px;
+
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .error-box {
+            background: #fef2f2;
+            color: #b91c1c;
+
+            border: 1px solid #fecaca;
+        }
+
+        .success-box {
+            background: #f0fdf4;
+            color: #15803d;
+
+            border: 1px solid #bbf7d0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 24px;
+
+            color: #9ca3af;
+            font-size: 12px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+
+            margin-top: 18px;
+
+            color: #ea580c;
+            text-decoration: none;
+
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .server-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 7px;
+            margin-top: 18px;
+
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+
+            background: #f59e0b;
+        }
+
+        .status-dot.online {
+            background: #22c55e;
+        }
+
+        .status-dot.offline {
+            background: #ef4444;
+        }
+
+        @media (max-width: 480px) {
+
+            body {
+                padding: 14px;
+            }
+
+            .login-card {
+                padding: 30px 22px;
+            }
+
+            .brand h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <div class="login-wrapper">
+
+        <div class="login-card">
+
+            <div class="logo">
+                SJ
+            </div>
+
+            <div class="brand">
+
+                <h1>
+                    Sri Ji Cafe
+                </h1>
+
+                <p>
+                    Welcome to the Admin Panel
+                </p>
+
+                <span class="admin-badge">
+                    ADMIN ACCESS
+                </span>
+
+            </div>
+
+
+            <div
+                id="errorBox"
+                class="error-box"
+            ></div>
+
+
+            <div
+                id="successBox"
+                class="success-box"
+            ></div>
+
+
+            <form id="loginForm">
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Admin Email
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            ✉️
+                        </span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            class="with-icon"
+                            placeholder="Enter admin email"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            🔒
+                        </span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            class="with-icon"
+                            placeholder="Enter password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="passwordToggle"
+                            class="password-toggle"
+                            aria-label="Show password"
+                        >
+                            👁️
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    id="loginButton"
+                    class="login-button"
+                >
+                    Login to Admin Panel
+                </button>
+
+            </form>
+
+
+            <div class="server-status">
+
+                <span
+                    id="statusDot"
+                    class="status-dot"
+                ></span>
+
+                <span id="serverStatus">
+                    Checking server...
+                </span>
+
+            </div>
+
+
+            <a
+                href="menu.html"
+                class="back-link"
+            >
+                ← Back to Menu
+            </a>
+
+
+            <div class="footer">
+                © 2026 Sri Ji Cafe
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        /* =====================================================
+           API
+        ===================================================== */
+
+        const API_URL =
+            "http://127.0.0.1:5000/api";
+
+
+        /* =====================================================
+           ELEMENTS
+        ===================================================== */
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        const emailInput =
+            document.getElementById("email");
+
+        const passwordInput =
+            document.getElementById("password");
+
+        const passwordToggle =
+            document.getElementById("passwordToggle");
+
+        const loginButton =
+            document.getElementById("loginButton");
+
+        const errorBox =
+            document.getElementById("errorBox");
+
+        const successBox =
+            document.getElementById("successBox");
+
+        const statusDot =
+            document.getElementById("statusDot");
+
+        const serverStatus =
+            document.getElementById("serverStatus");
+
+
+        /* =====================================================
+           MESSAGE FUNCTIONS
+        ===================================================== */
+
+        function showError(message) {
+
+            errorBox.textContent = message;
+            errorBox.style.display = "block";
+
+            successBox.style.display = "none";
+        }
+
+
+        function showSuccess(message) {
+
+            successBox.textContent = message;
+            successBox.style.display = "block";
+
+            errorBox.style.display = "none";
+        }
+
+
+        function hideMessages() {
+
+            errorBox.style.display = "none";
+            successBox.style.display = "none";
+        }
+
+
+        /* =====================================================
+           PASSWORD TOGGLE
+        ===================================================== */
+
+        passwordToggle.addEventListener(
+            "click",
+            function () {
+
+                if (
+                    passwordInput.type === "password"
+                ) {
+
+                    passwordInput.type = "text";
+
+                    passwordToggle.textContent = "🙈";
+
+                    passwordToggle.setAttribute(
+                        "aria-label",
+                        "Hide password"
+                    );
+
+                } else {
+
+                    passwordInput.type = "password";
+
+                    passwordToggle.textContent = "👁️";
+
+                    passwordToggle.setAttribute(
+                        "aria-label",
+                        "Show password"
+                    );
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           CHECK SERVER
+        ===================================================== */
+
+        async function checkServer() {
+
+            try {
+
+                const response =
+                    await fetch(
+                        `${API_URL}/health`
+                    );
+
+                const data =
+                    await response.json();
+
+                if (
+                    response.ok &&
+                    data.success
+                ) {
+
+                    statusDot.className =
+                        "status-dot online";
+
+                    serverStatus.textContent =
+                        "Server connected";
+
+                } else {
+
+                    throw new Error(
+                        "Server unavailable"
+                    );
+                }
+
+            } catch (error) {
+
+                statusDot.className =
+                    "status-dot offline";
+
+                serverStatus.textContent =
+                    "Server not connected";
+            }
+        }
+
+
+        /* =====================================================
+           ADMIN LOGIN
+        ===================================================== */
+
+        loginForm.addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+                hideMessages();
+
+                const email =
+                    emailInput.value
+                        .trim()
+                        .toLowerCase();
+
+                const password =
+                    passwordInput.value.trim();
+
+
+                if (!email) {
+
+                    showError(
+                        "Please enter admin email."
+                    );
+
+                    emailInput.focus();
+
+                    return;
+                }
+
+
+                if (!password) {
+
+                    showError(
+                        "Please enter password."
+                    );
+
+                    passwordInput.focus();
+
+                    return;
+                }
+
+
+                loginButton.disabled = true;
+
+                loginButton.textContent =
+                    "Logging in...";
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            `${API_URL}/admin/login`,
+                            {
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body:
+                                    JSON.stringify({
+                                        email: email,
+                                        password: password
+                                    })
+                            }
+                        );
+
+
+                    let data = {};
+
+                    try {
+
+                        data =
+                            await response.json();
+
+                    } catch (error) {
+
+                        throw new Error(
+                            "Server returned an invalid response."
+                        );
+                    }
+
+
+                    console.log(
+                        "ADMIN LOGIN RESPONSE:",
+                        data
+                    );
+
+
+                    if (
+                        !response.ok ||
+                        !data.success
+                    ) {
+
+                        throw new Error(
+                            data.message ||
+                            "Invalid admin email or password."
+                        );
+                    }
+
+
+                    /*
+                       IMPORTANT FIX:
+
+                       Server returns:
+                       data.admin
+
+                       It does NOT return:
+                       role / isAdmin
+
+                       So we do NOT check role here.
+                    */
+
+                    const admin =
+                        data.admin ||
+                        data.user;
+
+
+                    if (!admin) {
+
+                        throw new Error(
+                            "Admin information was not returned by server."
+                        );
+                    }
+
+
+                    /* SAVE ADMIN SESSION */
+
+                    localStorage.setItem(
+                        "sriJiAdmin",
+                        JSON.stringify(admin)
+                    );
+
+
+                    if (data.token) {
+
+                        localStorage.setItem(
+                            "sriJiAdminToken",
+                            data.token
+                        );
+                    }
+
+
+                    showSuccess(
+                        "Login successful. Opening admin panel..."
+                    );
+
+
+                    setTimeout(
+                        function () {
+
+                            window.location.href =
+                                "admin.html";
+
+                        },
+                        700
+                    );
+
+
+                } catch (error) {
+
+                    console.error(
+                        "ADMIN LOGIN ERROR:",
+                        error
+                    );
+
+
+                    let message =
+                        error.message ||
+                        "Unable to login.";
+
+
+                    if (
+                        error instanceof TypeError
+                    ) {
+
+                        message =
+                            "Unable to connect to server. Make sure server.js is running on port 5000.";
+                    }
+
+
+                    showError(message);
+
+
+                } finally {
+
+                    loginButton.disabled = false;
+
+                    loginButton.textContent =
+                        "Login to Admin Panel";
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           START SERVER CHECK
+        ===================================================== */
+
+        checkServer();
+
+    </script>
+
+</body>
+
+</html>
